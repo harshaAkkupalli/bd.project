@@ -1,0 +1,142 @@
+{
+  "project_name": "Anagha's Magical Kingdom",
+  "theme_archetype": {
+    "primary": "Archetype 5 (Luxury) + Archetype 3 (Pastel & Soft)",
+    "description": "Magical Luxury: A high-end fairy-tale aesthetic blending retrofuturist luxe, editorial typography, and immersive depth. Avoids cartoonish tropes in favor of soft jewel tones, layered textures, and ornamental restraint.",
+    "theme": "light"
+  },
+  "color_palette": {
+    "background": {
+      "base": "#FDFBF7",
+      "surface": "#FFF0F5",
+      "surface_alt": "#E6E6FA",
+      "description": "Warm antique cream, soft blush pink, and pale lavender base to give an airy, ethereal feel."
+    },
+    "primary": {
+      "main": "#D4AF37",
+      "hover": "#C5A028",
+      "text": "#FFFFFF",
+      "description": "Royal Gold for primary actions and ornamental accents."
+    },
+    "secondary": {
+      "main": "#4A0E4E",
+      "hover": "#360A38",
+      "text": "#FFFFFF",
+      "description": "Deep Plum / Burgundy for high-contrast elements, heavy text, and regal depth."
+    },
+    "accents": {
+      "gold_foil": "linear-gradient(135deg, #BF953F, #FCF6BA, #B38728, #FBF5B7, #AA771C)",
+      "pearl": "#FDFDFD",
+      "magic_glow": "rgba(212, 175, 55, 0.4)"
+    },
+    "text": {
+      "primary": "#2D1B2E",
+      "secondary": "#5C405E",
+      "muted": "#9A849B",
+      "inverse": "#FDFBF7"
+    },
+    "borders": {
+      "subtle": "rgba(212, 175, 55, 0.2)",
+      "strong": "#D4AF37"
+    }
+  },
+  "typography": {
+    "fonts": {
+      "headings": "Cormorant Garamond, serif",
+      "body": "Outfit, sans-serif",
+      "accent": "Dancing Script, cursive"
+    },
+    "hierarchy": {
+      "h1": "text-4xl sm:text-5xl lg:text-6xl tracking-tighter leading-none font-bold",
+      "h2": "text-2xl sm:text-3xl lg:text-4xl tracking-tight leading-tight",
+      "h3": "text-xl sm:text-2xl tracking-normal",
+      "body": "text-base sm:text-lg leading-relaxed text-text-primary font-light",
+      "labels": "text-xs tracking-[0.2em] uppercase text-text-secondary font-medium",
+      "accent": "text-2xl sm:text-3xl font-accent text-primary-main"
+    },
+    "styling_rules": [
+      "Headings must use Cormorant Garamond for editorial, fairy-tale elegance.",
+      "Never center headings by default unless explicitly for the welcome screen or poster.",
+      "Use Dancing Script sparingly for magical signatures or 'Anagha's Kingdom' monikers."
+    ]
+  },
+  "layout_and_spacing": {
+    "philosophy": "Generous Spacing & Ornamental Framing",
+    "scale": {
+      "section_padding": "py-16 sm:py-24 lg:py-32",
+      "container_padding": "px-6 sm:px-12 lg:px-24",
+      "card_padding": "p-8 sm:p-12"
+    },
+    "grid_system": {
+      "gallery": "Bento Grid Mode A (Tetris Grid) - mixing col-span-1, col-span-2, row-span-2 for dynamic, masonry-like magical portraits.",
+      "dashboard": "Control Room Grid - grid-cols-1 md:grid-cols-4 gap-6 for admin efficiency."
+    },
+    "shapes": {
+      "border_radius": "rounded-3xl or rounded-full (for buttons). Avoid sharp corners. Use subtle archways (rounded-t-[50%]) for character cards."
+    }
+  },
+  "surfaces_and_components": {
+    "crystal_glass": {
+      "usage": "Modals, sticky headers, and floating elements overlaying the castle background.",
+      "classes": "bg-white/60 backdrop-blur-xl border border-white/40 shadow-[0_8px_32px_rgba(74,14,78,0.1)]"
+    },
+    "magical_cards": {
+      "usage": "Character reveal cards and gallery items.",
+      "classes": "bg-white/80 backdrop-blur-md border border-primary-main/30 shadow-lg rounded-t-full rounded-b-3xl relative overflow-hidden",
+      "hover": "hover:-translate-y-2 hover:shadow-[0_12px_40px_rgba(212,175,55,0.3)] transition-all duration-500 ease-out"
+    },
+    "buttons": {
+      "primary": "bg-gradient-to-r from-[#BF953F] to-[#B38728] text-white rounded-full px-8 py-4 font-semibold tracking-wide shadow-lg hover:shadow-primary-main/50 transition-all",
+      "secondary": "bg-transparent border-2 border-primary-main text-primary-main rounded-full px-8 py-4 hover:bg-primary-main/10 transition-all"
+    },
+    "form_elements": {
+      "usage": "Guest registration and Admin login (Shadcn customized)",
+      "classes": "bg-white/50 border-b-2 border-primary-main/30 rounded-none focus:ring-0 focus:border-primary-main bg-transparent px-0 py-2 text-xl transition-colors"
+    }
+  },
+  "motion_and_interactions": {
+    "particles": "Use TSParticles for floating gold dust/magic sparkles across the welcome screen and projector mode.",
+    "character_reveal": "Framer Motion staggered fade-up and slow scale-in. Add a 'magic burst' SVG animation upon AI character generation.",
+    "projector_mode": "Slow, continuous Ken Burns effect (pan/zoom) on the castle background. Auto-scrolling marquee for the live gallery.",
+    "hover_states": "All interactive elements must glow or lift slightly. Buttons should have an inner shimmer sweep on hover."
+  },
+  "icons_and_assets": {
+    "icon_library": "lucide-react",
+    "icon_style": "Thin, elegant, stroke-width 1.5. Use icons like Sparkles, Crown, Castle, Wand, Stars.",
+    "media": {
+      "backgrounds": {
+        "castle_sunset": {
+          "url": "https://images.unsplash.com/photo-1761236981261-5ad3e4012470?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDQ2MzR8MHwxfHNlYXJjaHwxfHxtYWdpY2FsJTIwZmFpcnklMjB0YWxlJTIwY2FzdGxlJTIwcGluayUyMHNreXxlbnwwfHx8fDE3ODE1OTQ1OTd8MA&ixlib=rb-4.1.0&q=85",
+          "description": "Castle tower against a vibrant sunset sky. Use as the primary immersive background for projector mode and welcome screen.",
+          "overlay": "bg-gradient-to-b from-white/40 via-white/20 to-[#FFF0F5]"
+        },
+        "castle_hill": {
+          "url": "https://images.unsplash.com/photo-1766191395451-91c79c6ed395?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDQ2MzR8MHwxfHNlYXJjaHwzfHxtYWdpY2FsJTIwZmFpcnklMjB0YWxlJTIwY2FzdGxlJTIwcGluayUyMHNreXxlbnwwfHx8fDE3ODE1OTQ1OTd8MA&ixlib=rb-4.1.0&q=85",
+          "description": "Castle on a hill at sunset. Use for the final 'Kingdom of Anagha' poster background."
+        }
+      },
+      "textures": {
+        "gold_sparkles": {
+          "url": "https://images.unsplash.com/photo-1545873692-64145c8c42ed?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NTYxODh8MHwxfHNlYXJjaHwxfHxnb2xkJTIwc3BhcmtsZXMlMjBnbGl0dGVyJTIwdGV4dHVyZXxlbnwwfHx8fDE3ODE1OTQ1OTd8MA&ixlib=rb-4.1.0&q=85",
+          "description": "Gold sparkles glitter texture. Use as a masked overlay for text clips (e.g., 'Anagha's Kingdom') or subtle card borders."
+        },
+        "pink_marble": {
+          "url": "https://images.unsplash.com/photo-1638043008124-9268465173b7?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1NzV8MHwxfHNlYXJjaHwxfHxsdXh1cnklMjBwaW5rJTIwbGF2ZW5kZXIlMjBiYWNrZ3JvdW5kfGVufDB8fHx8MTc4MTU5NDU5N3ww&ixlib=rb-4.1.0&q=85",
+          "description": "Pink and white marble texture. Use as the background for the Admin Dashboard or structured content areas."
+        }
+      }
+    }
+  },
+  "specific_flow_instructions": {
+    "welcome_screen": "Mobile-first. Use `castle_sunset` background with crystal glass overlay. Huge typography for 'Anagha's Magical Kingdom'. Prominent 'Enter Kingdom' CTA.",
+    "guest_registration": "Clean, distraction-free form using customized Shadcn inputs. Include an elegant file upload area for the selfie.",
+    "ai_generator_reveal": "Must be magical. Show a 'processing' state with floating gold particles and whimsical text ('Consulting the Royal Tailor...', 'Forging the Crown...').",
+    "projector_mode": "100vw/100vh canvas. `castle_sunset` background panning slowly. Character cards appear organically. Auto-refreshing. No scrollbars.",
+    "admin_dashboard": "Strict, clean control room grid. `pink_marble` background with white, semi-opaque cards. High-contrast typography (`Deep Plum`) for data clarity. Use Shadcn tables and tabs."
+  },
+  "accessibility_and_testing": {
+    "contrast": "Ensure Deep Plum (#4A0E4E) is used for body text on light backgrounds to meet APCA contrast ratios. Avoid white text on pale pink.",
+    "testing": "All interactive elements, forms, and cards MUST include `data-testid` attributes (e.g., `data-testid=\"guest-register-btn\"`, `data-testid=\"upload-selfie-input\"`).",
+    "motion": "Respect `prefers-reduced-motion` for all particle effects and Framer Motion transitions."
+  }
+}

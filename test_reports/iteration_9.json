@@ -1,0 +1,26 @@
+{
+  "summary": "Verified all 3 big features (Poster redesign, Director Anticipation + memories_show phase, YouTube background music). 13/13 backend pytest cases pass. Frontend UI verified end-to-end via Playwright: Poster at /poster/70fd578b-... shows the pink princess-castle watercolor background (thank-you-bg.png, 855KB, 200 OK), gold ornate 'Thank You' frame, guest name 'Bandhu', TWO circular locket photos (guest selfie 1024x1024 + Anagha /chitti-thalli.png) with pink 'Thank You' ribbon under them; HD download button produces a valid data:image/jpeg (3.3 MB blob, download='anagha-thank-you-bandhu.jpg'). Admin panel shows the memories_show director button and the YouTube Background Music section (yt-scene-select / yt-url-input / yt-add-btn); adding https://www.youtube.com/watch?v=dQw4w9WgXcQ for scene='sky' surfaces the track under data-testid='yt-scene-sky' with a delete button within 1s. Director view: POST /api/admin/event/state {phase:'show_running'} → at phaseAge=2s DOM has data-testid='director-pre' (doors_open reuses PreEventScene) badge='DOORS_OPEN'; at t=8s data-testid='director-anticipation' visible; at t=28s data-testid='director-iframe-sky' iframe mounts and data-testid='director-yt-player' is present (showStarted=true + sky track exists). Regression: /register, /reveal, /dance, /gallery all load. Event state reset to 'auto' and all YT tracks deleted at end. No issues found.",
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {"ui_bugs": [], "integration_issues": [], "design_issues": []},
+  "test_report_links": [
+    "/app/backend/tests/test_youtube_and_phases.py",
+    "/app/test_reports/pytest/pytest_results.xml"
+  ],
+  "action_items": [],
+  "critical_code_review_comments": [
+    "html-to-image logs benign CSSStyleSheet SecurityError warnings when embedding Google Fonts on cross-origin stylesheets (fonts.googleapis.com) during toJpeg on Poster. The download still succeeds (3.3MB data:image/jpeg produced) because html-to-image falls back gracefully, but the two errors are printed to console every time HD download runs. Consider self-hosting the required @font-face declarations or wrapping in a try/catch upstream to keep console clean.",
+    "server.py VALID_PHASES set (line 979) and VALID_YT_SCENES set (line 815) are duplicated concept — consider centralizing scene / phase constants and cross-checking (e.g., 'memories_show' is a valid phase but the YT scene key is 'memories'; mismatch is intentional but easy to conflate).",
+    "DirectorYtPlayer only mounts when both showStarted && scene has tracks, which is correct, but silently no-ops if the visitor arrives at /director without ever clicking the start overlay (kiosk auto-play blocked). Consider surfacing a small hint on the overlay that music is queued.",
+    "Poster.jsx toJpeg pixelRatio=3 produces ~3.3MB JPEGs — acceptable for HD but consider capping at 2x on mobile UA to reduce memory pressure."
+  ],
+  "updated_files": [
+    "/app/backend/tests/test_youtube_and_phases.py (new)"
+  ],
+  "success_rate": {"backend": "100% (13/13)", "frontend": "100% (all requested assertions pass)"},
+  "test_credentials": "Admin password: Anagha@2025",
+  "seed_data_creation": "Temporarily added a YouTube track (scene=sky, dQw4w9WgXcQ) — deleted at end. Set event_state.phase=show_running for director timing test then reset to 'auto'.",
+  "retest_needed": false,
+  "main_agent_can_self_test": true,
+  "context_for_next_testing_agent": "All 3 new features work as spec'd. State reset to auto and DB cleaned. If iterating on YT background music, note the DirectorYtPlayer only mounts after clicking data-testid='director-start-overlay' (browser autoplay gate).",
+  "rca of the issue": "N/A — no bugs found"
+}

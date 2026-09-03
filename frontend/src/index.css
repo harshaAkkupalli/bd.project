@@ -1,0 +1,129 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+
+@layer base {
+  :root {
+    --background: 36 50% 98%;        /* #FDFBF7 cream */
+    --foreground: 296 20% 14%;       /* #2D1B2E plum-ink */
+    --card: 0 0% 100%;
+    --card-foreground: 296 20% 14%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 296 20% 14%;
+    --primary: 46 65% 53%;           /* #D4AF37 gold */
+    --primary-foreground: 0 0% 100%;
+    --secondary: 295 70% 18%;        /* #4A0E4E plum */
+    --secondary-foreground: 0 0% 100%;
+    --muted: 340 100% 97%;           /* blush */
+    --muted-foreground: 296 14% 36%;
+    --accent: 240 67% 94%;           /* lavender */
+    --accent-foreground: 296 20% 14%;
+    --destructive: 0 70% 50%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 46 65% 53% / 0.25;
+    --input: 296 14% 80%;
+    --ring: 46 65% 53%;
+    --radius: 1rem;
+  }
+}
+
+@layer base {
+  * { @apply border-border; }
+  html, body, #root { height: 100%; }
+  body {
+    @apply bg-cream text-ink font-sans antialiased;
+    background-image:
+      radial-gradient(circle at 12% 8%, rgba(212, 175, 55, 0.10) 0px, transparent 40%),
+      radial-gradient(circle at 88% 92%, rgba(74, 14, 78, 0.08) 0px, transparent 45%),
+      radial-gradient(circle at 70% 20%, rgba(230, 230, 250, 0.5) 0px, transparent 50%);
+    background-attachment: fixed;
+  }
+  h1, h2, h3, h4 { @apply font-display tracking-tight; }
+  ::selection { background: #D4AF37; color: #FFFBF0; }
+}
+
+@layer components {
+  .glass {
+    @apply bg-white/60 backdrop-blur-xl border border-white/50;
+    box-shadow: 0 8px 32px rgba(74, 14, 78, 0.10);
+  }
+  .glass-deep {
+    @apply bg-white/75 backdrop-blur-2xl border border-white/60;
+    box-shadow: 0 12px 48px rgba(74, 14, 78, 0.15);
+  }
+  .gold-text {
+    /* Deeper anchors + a tighter cream band so the lettering reads on light
+       AND dark backgrounds. drop-shadow gives it a soft edge against pastels. */
+    background: linear-gradient(135deg, #6B4A00 0%, #B8860B 22%, #F0D879 45%, #FFE89C 52%, #F0D879 60%, #B8860B 78%, #6B4A00 100%);
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 1px 1px rgba(74, 14, 78, 0.32)) drop-shadow(0 0 0.5px rgba(107, 74, 0, 0.6));
+  }
+  /* Optional modifier when used on dark/projector backgrounds — softer, no shadow */
+  .gold-text-soft {
+    background: linear-gradient(135deg, #BF953F, #FCF6BA 35%, #B38728 60%, #AA771C);
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.35));
+  }
+  .btn-royal {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-8 py-3.5 font-medium tracking-wide text-white transition-all duration-300;
+    background: linear-gradient(135deg, #BF953F 0%, #D4AF37 50%, #B38728 100%);
+    box-shadow: 0 8px 24px rgba(212, 175, 55, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+  }
+  .btn-royal:hover { transform: translateY(-2px); box-shadow: 0 14px 32px rgba(212, 175, 55, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.4); }
+  .btn-royal:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+
+  .btn-ghost-royal {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-8 py-3.5 font-medium tracking-wide transition-all duration-300;
+    background: transparent;
+    border: 1.5px solid #D4AF37;
+    color: #4A0E4E;
+  }
+  .btn-ghost-royal:hover { background: rgba(212, 175, 55, 0.12); }
+
+  .label-eyebrow {
+    @apply text-[11px] uppercase tracking-[0.28em] text-ink-soft font-medium;
+  }
+
+  .magical-card {
+    @apply bg-white/85 backdrop-blur-md relative overflow-hidden;
+    border: 1px solid rgba(212, 175, 55, 0.35);
+    border-radius: 50% 50% 18px 18px / 28% 28% 18px 18px;
+    box-shadow: 0 10px 36px rgba(74, 14, 78, 0.12);
+    transition: transform 500ms ease, box-shadow 500ms ease;
+  }
+  .magical-card:hover {
+    transform: translateY(-6px) rotate(-0.4deg);
+    box-shadow: 0 18px 56px rgba(212, 175, 55, 0.35);
+  }
+  .magical-card::before {
+    content: "";
+    position: absolute; inset: 0; pointer-events: none;
+    background: linear-gradient(180deg, rgba(255, 240, 245, 0) 60%, rgba(212, 175, 55, 0.12) 100%);
+  }
+
+  .ornament-divider {
+    display: flex; align-items: center; gap: 14px;
+    color: #B38728;
+  }
+  .ornament-divider::before, .ornament-divider::after {
+    content: ""; flex: 1; height: 1px;
+    background: linear-gradient(90deg, transparent, #D4AF37, transparent);
+  }
+}
+
+@layer utilities {
+  .text-balance { text-wrap: balance; }
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+  .no-scrollbar { scrollbar-width: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.001ms !important; transition-duration: 0.001ms !important; }
+}

@@ -1,0 +1,23 @@
+{
+  "summary": "Verified poster layout fix: 3-line guest-info block (TO OUR DEAR GUEST / name / loving-title) now sits between the cartouche and the guest photo locket. All measured positions match spec, no overlaps, correct visual order on desktop (1280x900), mobile (375x900), and regression guest.",
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "Regression /poster/f8ca895a... (TestGuest)", "issues": ["poster-guest-locket renders as solid black circle (guest photo missing/broken image). Pre-existing data issue, unrelated to this layout fix."]}
+    ]
+  },
+  "test_report_links": [],
+  "action_items": [],
+  "critical_code_review_comments": [
+    "Download HD works but html-to-image logs SecurityError while inlining remote Google Fonts CSS (CORS). Download still completes; consider inlining fonts locally or catching CSSStyleSheet.cssRules access to silence noise."
+  ],
+  "updated_files": [],
+  "success_rate": {"backend": "n/a", "frontend": "100%"},
+  "seed_data_creation": "None",
+  "retest_needed": false,
+  "should_main_agent_self_test": false,
+  "context_for_next_testing_agent": "Card native 820x1463 wrapped in [data-testid=poster-scaler]. Desktop measurements: thank-you top=21.1% bot=24.9%, guest-info top=34.0% bot=39.0%, guest-locket top=43.0% bot=53.3%, content top=58.0% bot=80.0%, msg-anagha bot=80.0%. Telugu toggle: 'TO OUR DEAR GUEST' -> 'మా ప్రియమైన అతిథి'. Download triggers filename anagha-thank-you-bandhu.jpg. Note: poster-msg-birthday and poster-msg-ram testids were NOT found (only poster-msg-anagha exists inside poster-content). If those testids are expected, main agent may want to add them; current review_request only required visual/position checks so this was not flagged as bug.",
+  "rca of the issue": "N/A - all fixes verified working"
+}

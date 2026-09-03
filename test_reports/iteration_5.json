@@ -1,0 +1,25 @@
+{
+  "summary": "Frontend regression tests passed for both refinements. /dance: Royal Banquet banner is now at top (top=12px, bottom=241.6px, well within thresholds top<40 & bottom<260) and has 3 visible table tents. Over 12s of sampling (24 frames) across all 4 dancing avatars (Ram, Prajwala, Bandhu, TestGuest) NO dancer's top-edge ever crossed above the banner's bottom edge (minimum observed dancer top = 411.2px vs banner bottom = 241.6px). /register: RoyalJourney now renders on a transparent background (computed backgroundImage='none', backgroundColor=rgba(0,0,0,0)), all 6 journey-step-N have correct data-state (1=done, 2=current, 3-6=upcoming), and the desktop curvy dashed SVG road with animated stroke-dashoffset (dur=6s, stroke-dasharray='6 10') is visible (896x70). Language toggle works on both pages. Regression: /register form submission end-to-end still lands on /reveal/:id.",
+  "backend_issues": { "critical": [], "minor": [] },
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [],
+    "design_issues": []
+  },
+  "test_report_links": [],
+  "action_items": [],
+  "critical_code_review_comments": [
+    "DanceFloor.jsx buildPath now correctly clamps minY = max(PAD_Y, topReserve + avatarH*0.55 + 8) with topReserve=210 (desktop) / 240 (mobile). Together with clamped Bezier control points this guarantees no dancer enters the top banquet zone. Verified empirically across 24 sampled frames.",
+    "RoyalBanquet.jsx uses top-2 sm:top-3 with pointer-events-none, so it neither overlaps the top-left Back button nor top-right music/lang controls, and never blocks pointer events on the dance floor.",
+    "RoyalJourney.jsx cleanly drops the background card — the <section> has no bg utility class and computed backgroundImage='none'. Golden dashed SVG path with animate stroke-dashoffset from 0 to -64 over 6s loops as expected.",
+    "Minor nit (non-blocking): RoyalJourney has an inner <style> block for @keyframes rjFloatShadow inside the FloatingBadge component that gets re-injected 6 times (one per badge). Consider hoisting it to the parent style block used for rjFloat/rjFloatAlt/rjPulseGlow to reduce duplicate <style> tags in the DOM."
+  ],
+  "updated_files": [],
+  "success_rate": { "backend": "N/A (skipped per request)", "frontend": "100%" },
+  "test_credentials": "Admin Password: Anagha@2025 (not exercised)",
+  "seed_data_creation": "Registered one TEST guest 'TEST_Ravi' via /register regression (guest id 3952fec6-28c0-4515-b66f-5f4db638238f, role Ammamma).",
+  "retest_needed": false,
+  "main_agent_can_self_test": true,
+  "context_for_next_testing_agent": "Two design refinements verified: (1) /dance Royal Banquet banner moved to top-2 sm:top-3 with topReserve=210px/240px clamp on dancer path builder — dancers strictly stay in lower ~75% of viewport. (2) /register RoyalJourney rewritten as transparent 3D-floating badges connected by golden dashed SVG road (desktop horizontal + mobile vertical). Data-testids: royal-banquet-banner, banquet-tent-fact{1-6}, royal-journey-roadmap, royal-journey-title, royal-journey-eyebrow, journey-step-{1..6} with data-state=done|current|upcoming. Sampling loop for dancer overlap regression is in playwright script — reuse it if dancer path builder changes again.",
+  "rca of the issue": "N/A — no bugs found in this iteration."
+}

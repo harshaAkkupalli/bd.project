@@ -1,0 +1,31 @@
+{
+  "summary": "Frontend regression + bug-fix verification for /gallery (Sky of Stars). Both reported bugs are resolved: (1) header count matches the number of rendered stars in the DOM, and (2) no star overlaps Anagha's Moon on any tested viewport. Verified across desktop 1920x1080 (x2 including reload), mobile 400x800, desktop 1440x900, and portrait tablet 1024x1366. Regression checks passed for star-modal open/close, star face image presence, and TE/EN language toggle on the count string.",
+  "backend_issues": { "critical": [], "minor": [] },
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "/gallery Moon center", "issues": ["Moon (Anagha's portrait) rendered as an empty dark disc during the test run because the kingdom info from GET /api/kingdom/info returned no princess_image. Fallback initial (gradient with letter 'A') is coded but only triggers when princess_image is null — in practice info was loaded with princess_name='Anagha' but no image path was set on the seed. Not part of this bug fix scope but worth flagging to the main agent so a princess_image can be uploaded via /admin."]}
+    ]
+  },
+  "test_report_links": [],
+  "action_items": [
+    "OPTIONAL/NON-BLOCKING: Fix nested <button> HTML in Gallery.jsx — the star-modal backdrop is a <button data-testid='star-modal'> that wraps the inner <button data-testid='star-modal-close'>. This produces a React hydration warning in the browser console: 'In HTML, <button> cannot be a descendant of <button>'. Recommend converting the outer backdrop to a <div role='dialog' onClick=...> (with a keyboard listener on Escape) to satisfy a11y and remove the warning. Does not break current UX or the close click.",
+    "OPTIONAL: Upload/seed a princess_image for Anagha via /admin so the Moon shows her portrait instead of the empty dark disc. Not caused by this iteration's changes."
+  ],
+  "critical_code_review_comments": [
+    "Gallery.jsx starSpot() is now correctly pixel-based and computes rMin = moonR + glowPad(22) + starR, guaranteeing star centers sit in an annulus outside the Moon. Verified empirically: minimum measured distance was 96.6px vs moonR 70px on mobile 400x800 (26.6px clearance, star half-width ~35px → edge just touches halo but never the Moon disc). On larger viewports clearance is 50-70px. Zero center-inside-moon and zero edge-too-close events across 5 measurements.",
+    "Gallery.jsx header count now uses placed.length (which mirrors guests.length from GET /api/guests/gallery, filtered server-side to {ready, approved}). This removes the previous stats.approved-vs-rendered mismatch. Confirmed header=7 and DOM stars=7 across all viewports and after full reload.",
+    "Gallery.jsx viewport tracking via useState + resize listener + placed useMemo(deps=[guests, viewport]) correctly re-runs starSpot on every resize. Verified positions differ between viewports (e.g. star-882c... at (1281,366) on 1920w moved to (327,349) on 400w), and both times header count and star count still matched.",
+    "clampVmin(min, vminPct, max, W, H) faithfully mirrors CSS clamp(min, vminPct*vmin, max). Moon diameter formula matches the Moon element's actual bounding rect (140/234/266/280 measured for 400/1440/1024/1920 widths — matches clamp(140, 26vmin, 280)).",
+    "Nested <button> warning in the star-modal backdrop persists (non-blocking, HTML-semantics only). Listed in action items."
+  ],
+  "updated_files": [],
+  "success_rate": { "backend": "N/A (skipped per request)", "frontend": "100%" },
+  "test_credentials": "Admin: Anagha@2025 (not exercised).",
+  "seed_data_creation": "No new data created. Used existing 7 ready/approved guests already in the gallery from previous iterations (including TEST_ guests).",
+  "retest_needed": false,
+  "main_agent_can_self_test": true,
+  "context_for_next_testing_agent": "Gallery layout is now solid: pixel-based sunflower-spiral placement in an annulus around a clamp()-sized Moon, header uses placed.length (matches rendered stars 1:1), and resize handler re-runs the placement. Empty-state was NOT exercised because there are 7 ready/approved guests on the preview; if empty-state needs to be tested, delete all guests via /admin (Anagha@2025) first — the '0 stars are shining' string and 'Be the first star' CTA (data-testid='gallery-first-btn') will then appear. Known non-blocking issue: outer star-modal is a <button> wrapping the close <button> → nested-button hydration warning; recommend changing outer to a <div role='dialog'>. Also note the Moon currently has no princess_image seeded — cosmetic, unrelated to this fix.",
+  "rca of the issue": "Both original bugs originated from Gallery.jsx: (a) Header count read stats.approved (a subset), while the rendered stars used gallery guests where server included status in {ready, approved}, so numbers never matched. Fix: switched header to placed.length which is derived from the same guests[] used for rendering. (b) Star positions were computed in % via a rough spiral that could land on the Moon at some viewport ratios. Fix: rewritten starSpot() to compute pixel coordinates in an annulus with rMin = moonR + glowPad + starR, and a resize listener re-runs placement on viewport changes. Verified: 0 stars inside the Moon and 0 stars touching its halo across 4 viewports + a reload."
+}

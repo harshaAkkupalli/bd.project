@@ -1,0 +1,43 @@
+{
+  "summary": "Frontend-only visual regression testing on /poster/:id after gap-tightening + font-size bump. All measurements match expected native-coord positions with high precision. Fonts and no-overlap constraints satisfied on desktop and mobile. HD download still emits data:image/jpeg.",
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "Poster SectionHeader pills", "issues": ["Pill widths are NOT strictly equal: Ram & Prajwala pill = 320px (hits min-width) but Princess Anagha pill = 324.5px (content exceeds 320 min-width). Diff is only 4.5px so visually near-identical, but spec asked 'both 320px'. To fix: set explicit width: 320px (with overflow: visible for the ✦ decorations) OR increase min-width to ~330px so both saturate. Low priority."]}
+    ]
+  },
+  "test_report_links": [],
+  "action_items": [
+    "OPTIONAL: Enforce truly equal SectionHeader pill widths by using width:'320px' (or min-width:340px) so 'Princess Anagha's Message' pill (currently 324.5px) matches 'Ram & Prajwala's Message' pill (320px)."
+  ],
+  "critical_code_review_comments": [
+    "SectionHeader component (Poster.jsx L93-115) uses min-width:320px. Since 'Princess Anagha's Message' text natural width > 320px, that pill overflows to 324.5px while the other stays at 320px, so pills are NOT strictly identical width as the intent implies."
+  ],
+  "updated_files": [],
+  "success_rate": {"backend": "N/A (skipped)", "frontend": "100% for positional/font criteria; 87.5% overall (1 minor equal-width nit)"},
+  "verified_measurements": {
+    "desktop_1280x900": {
+      "poster-guest-info": {"topPct": "37.00", "bottomPct": "42.04", "expected": "37% / ~42%", "pass": true},
+      "poster-guest-locket": {"topPct": "42.50", "bottomPct": "52.75", "expected": "42.5% / ~53%", "pass": true},
+      "poster-content": {"topPct": "54.00", "bottomPct": "81.00", "expected": "54% / ~81%", "pass": true},
+      "gap_guestinfo_locket_px": "~6.7px (0.46% * 1463)",
+      "gap_locket_content_px": "~18.3px (1.25% * 1463)",
+      "poster-msg-parents-body fontSize": "16px PASS",
+      "poster-msg-anagha-body fontSize": "16px PASS",
+      "poster-msg-parents bottom vs anagha top": "70.81% < 73.94% (gap 3.13% ≈ 46px) - no overlap",
+      "poster-msg-anagha bottom": "81.00% (within 78-82% target)",
+      "section-header pill fontSize": "12.5px on both PASS",
+      "section-header pill widths": "320px (parents) vs 324.5px (anagha) - minor diff"
+    },
+    "mobile_375x900": "Identical percentages preserved (37%, 42.5%, 54%, 81%). Card scales to 343x612. fontSizes still 16px/12.5px at native scale (card width 343 vs native 820, ~0.42x)."
+  },
+  "language_toggle": "Clicking data-testid='poster-lang-te' switches to Telugu. All position % and font sizes remain unchanged. No overlap.",
+  "regression_uuid_f8ca895a": "Poster loads with identical position percentages. Download HD JPG button (data-testid='poster-download-btn') captured href starting with 'data:image/jpeg;base64,/9j/...' — HD download working.",
+  "seed_data_creation": "None",
+  "retest_needed": false,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Poster layout has been re-verified after gap tightening. All native-coord positions match spec within ±0.05%. Only nit: SectionHeader pill widths differ by 4.5px (320 vs 324.5) because min-width doesn't clamp long text. Not blocking.",
+  "rca of the issue": "N/A - fixes are validated"
+}

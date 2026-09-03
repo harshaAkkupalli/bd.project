@@ -1,0 +1,26 @@
+{
+  "summary": "Frontend testing of two new royal-arrival features. /reveal/:id: RoyalArrival card renders with correct testids (royal-arrival-card / royal-arrival-title / royal-arrival-name / royal-arrival-relation). TE title = '👑 రాజ కుటుంబం విచ్చేసారు!', EN title = '👑 The Royal Family has arrived!'. For TestGuest(friend) relation chip = 'అనఘకు ప్రియమైన స్నేహితులు' / \"Anagha's dear Friend\". For Bandhu(uncle) chip = 'అనఘకు ప్రియమైన మామయ్య / బాబాయ్' / \"Anagha's beloved Uncle\". RoyalJourney roadmap renders below the personal message (roadmapTop=1607 > msgTop=1382) with step-1=done, step-2=done, step-3=current ('యువరాణి అనఘతో వేడుక' / 'Celebrate with Princess Anagha'), step-4/5/6=upcoming. Language toggle correctly re-renders both the arrival card and the roadmap. /dance: after POSTing a new guest to /api/guests/register, the guest reached ready in ~2s and the royal-arrival-proclamation banner appeared with royal decree + '👑 రాజ కుటుంబం విచ్చేసారు!' + guest name (TEST_RoyalArrival) + relation ('అనఘకు ప్రియమైన స్నేహితులు'). Banner correctly auto-dismissed at ~5.5s (gone by 6.5s). Regression: Royal Banquet banner still visible at top of /dance and dancers remained below it.",
+  "backend_issues": { "critical": [], "minor": [] },
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [],
+    "design_issues": []
+  },
+  "test_report_links": [],
+  "action_items": [],
+  "critical_code_review_comments": [
+    "RoyalArrival.jsx: Clean, well-scoped component. All required data-testids present (royal-arrival-card/title/name/relation/loving-title). Uses relationLabel(roleKey, lang) which correctly resolves to 'Anagha\\'s dear Friend' / TE variant.",
+    "RoyalJourney.jsx: currentIndex prop defaults to 1 and is passed as 2 from Reveal.jsx → renders step 3 as 'current' (idx===CURRENT_INDEX in map) as required. States (done/current/upcoming) correctly reflected on data-state and via .journey_done/.journey_now chips.",
+    "DanceFloor.jsx speak(): TTS now speaks the royal decree in TE ('మహారాజా ఆజ్ఞ! రాజ కుటుంబం విచ్చేసారు. <name> గారు, <relation>.') / EN. Language is captured via langRef so it stays fresh across the polling closure — good pattern. langRef initialized from initial lang and updated on effect; behavior verified in TE.",
+    "DanceFloor.jsx proclamation banner uses fixed top:260px which sits just below the RoyalBanquet header (top-2 + banner height). Verified banner and dancer avatars don't overlap the proclamation on desktop (1920×4000).",
+    "Nit (non-blocking): The proclamation banner and RoyalArrival card share identical inner testids ('royal-arrival-name', 'royal-arrival-relation'). This is fine because they never coexist on the same page, but any future shared page/component would need scoping. Consider scoping via parent testid if reused."
+  ],
+  "updated_files": [],
+  "success_rate": { "backend": "N/A (skipped per request)", "frontend": "100%" },
+  "test_credentials": "Admin Password: Anagha@2025 (not exercised).",
+  "seed_data_creation": "Created one TEST_ guest via /api/guests/register to trigger the /dance proclamation. Guest id 3d0ee2ea-f1f5-41e4-9f40-1ba63735fe67 (name=TEST_RoyalArrival, relationship=friend, status=ready). It now appears as a dancing avatar on /dance and in /gallery — safe to delete via /admin if desired.",
+  "retest_needed": false,
+  "main_agent_can_self_test": true,
+  "context_for_next_testing_agent": "Two features shipped and passing: (1) /reveal/:id shows RoyalArrival hero card at top of the success block (uses relationLabel from lib/relations.js), and RoyalJourney with currentIndex={2} below the personal message → step 3 is 'current'. (2) /dance replaces the old subtle arrival chip with a full 'royal-arrival-proclamation' banner at top:260px, shows for 5.5s, and speaks a TE/EN royal decree via TTS. To retest the /dance arrival, POST FormData(name, relationship, selfie=blob) to `${origin}/api/guests/register` from within the /dance page — new guest reaches 'ready' in ~2s and the DanceFloor 5s poll picks it up. Existing helper: `relationLabel(roleKey, lang)` returns 'Anagha\\'s <relation>' in TE/EN with correct chip labels for grandmother/grandfather/mother/father/aunt/uncle/brother/sister/friend/child (fallback = Guest).",
+  "rca of the issue": "N/A — no bugs found in this iteration."
+}

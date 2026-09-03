@@ -1,0 +1,27 @@
+{
+  "summary": "Verified poster thank-you card fixes on /poster/:id. Section-header pills (Ram & Prajwala's Message / Princess Anagha's Message) are now identical size, font reduced, single locket lives inside cartouche, and Anagha message is fully visible with no overlaps. Confirmed across EN, TE and regression guest.",
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "/poster/f8ca895a-... TestGuest", "issues": ["Guest locket inside cartouche renders as a solid black circle when guest photo is missing/broken (no fallback avatar/initials). Not part of this bug scope but worth a follow-up."]}
+    ]
+  },
+  "test_report_links": [],
+  "action_items": [],
+  "critical_code_review_comments": [
+    "Consider adding a graceful fallback (initials or default silhouette) for poster-guest-locket when guest photo URL is null or 404 — currently renders a black filled circle (see TestGuest regression screenshot)."
+  ],
+  "updated_files": [],
+  "success_rate": {"backend": "N/A", "frontend": "100%"},
+  "seed_data_creation": "None",
+  "retest_needed": false,
+  "should_main_agent_self_test": false,
+  "context_for_next_testing_agent": "Bandhu poster (70fd578b) and TestGuest (f8ca895a) both verified. Measurements: parents pill 320x22.5px, anagha pill 320x22.5px (0px diff), font-size 11px, letter-spacing ~0.20em. Locket count = 1 and is inside data-testid=poster-cartouche-content. Both message blocks fully rendered with signature ('— Lakshmi Anagha Dhruthi') and date ('✦ 25 AUGUST 2026 ✦') in EN, and Telugu equivalents on lang toggle. No overlaps among cartouche/parents/anagha/guestName/loving blocks. Anagha bottom (~1087px) sits well above castle art (~1500px+), i.e. above the 80% zone.",
+  "test_results_detail": {
+    "bandhu_en": {"parents_pill": "320x22.5px, 11px", "anagha_pill": "320x22.5px, 11px", "width_diff_px": 0, "height_diff_px": 0, "locket_count": 1, "locket_in_cartouche": true, "overlaps": []},
+    "bandhu_te": {"parents_pill_text": "✦ రామ్ & ప్రజ్వల నుండి ✦", "anagha_pill_text": "✦ రాజకుమారి అనఘ సందేశం ✦", "parents_pill": "320x22.5px, 11px", "anagha_pill": "320x22.5px, 11px", "width_diff_px": 0, "height_diff_px": 0},
+    "testguest_regression": {"parents_pill": "320x22.5px", "anagha_pill": "320x22.5px", "width_diff_px": 0, "height_diff_px": 0, "locket_count": 1, "locket_in_cartouche": true, "overlaps": [], "anagha_bottom_px": 1086.875}
+  }
+}

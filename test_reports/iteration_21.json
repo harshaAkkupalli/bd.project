@@ -1,0 +1,32 @@
+{
+  "summary": "Frontend visual/layout verification for poster font-size bump (16→18px) and Anagha signature spacing (marginTop 4→14). All 7 requested checks passed on both posters, both languages, desktop and mobile.",
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [],
+    "design_issues": []
+  },
+  "verification_details": {
+    "font_size_parents_body_desktop": "18px ✓",
+    "font_size_anagha_body_desktop": "18px ✓",
+    "font_size_parents_body_te": "18px ✓",
+    "font_size_anagha_body_te": "18px ✓",
+    "font_size_mobile_375": "18px ✓ (both bodies)",
+    "font_size_regression_poster": "18px ✓",
+    "overlap_pairs_among_5_regions": "none ✓",
+    "anagha_container_fits": "bottom=1311 vs approx card zone (thank-you top 434 => card extends well below 1311; anagha well above castle zone) ✓",
+    "signature_gap_from_body": "14.0px (>= 12px required) ✓ — marginTop computed = 14px",
+    "date_marginTop": "4px ✓",
+    "language_toggle": "EN↔TE toggles content; sizes/layout stable ✓",
+    "hd_download_button_visible": "Download HD JPG button visible in header (regression poster loaded) ✓"
+  },
+  "test_report_links": [],
+  "action_items": [],
+  "critical_code_review_comments": [],
+  "updated_files": [],
+  "success_rate": {"backend": "N/A", "frontend": "100%"},
+  "seed_data_creation": "None",
+  "retest_needed": false,
+  "should_main_agent_self_test": false,
+  "context_for_next_testing_agent": "Poster page: /poster/:id?lang=en|te. Key testids: poster-msg-parents-body, poster-msg-anagha-body (both 18px), poster-msg-anagha (container), poster-lang-te / poster-lang-en. HD button label 'Download HD JPG' — testid not verified (used non-existent 'poster-download-hd'); if next test needs it, inspect DOM for actual testid."
+}
